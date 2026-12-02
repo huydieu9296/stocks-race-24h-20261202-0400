@@ -6,11 +6,10 @@ Strategy (long-only, one cycle per symbol at a time):
       the last W bars, while the symbol trends up (its close is above its
       trailing TREND_W-bar return's start AND above its SMA_W). Size is
       SIZE_FRAC of equity (at most the 50% weight cap by construction).
-    * EXIT: the position leaves in laddered take-profit rungs (RUNGS bps
-      above the cycle's average entry price, selling FRACS of what is
-      left), or all at once on a trailing stop TRAIL bps below the
-      highest close since entry, a stop-loss STOP bps under cost, or
-      MAX_HOLD bars held.
+    * EXIT: the position leaves in laddered take-profit rungs (+100 /
+      +200 / +300 bps above the average entry price, selling 25% / 34% /
+      the rest), or all at once on an 80 bps trailing stop, a 150 bps
+      stop-loss under cost, or after 240 bars held.
   CATCH-UP MODE -- only in the last 480 bars, and only while fewer than
     CATCH_TARGET trades have filled: the uptrend filter is dropped, size
     shrinks to CATCH_SIZE_FRAC of equity, and exits are quick (one
@@ -47,7 +46,7 @@ W = 15                # dip lookback: highest close of the last W bars
 DROP_BPS = 30         # entry: close this far below that high
 TRAIL_BPS = 80        # trailing stop below the highest close since entry
 STOP_BPS = 150        # stop-loss under cost
-RUNGS_BPS = (80, 160, 240)   # take-profit rungs above average entry price
+RUNGS_BPS = (100, 200, 300)  # take-profit rungs above average entry price
 RUNGS_FRAC_NUM = (25, 34, 100)  # of the remaining position each rung sells
 RUNGS_FRAC_DEN = 100
 MAX_HOLD = 240        # bars before a position is closed for age
