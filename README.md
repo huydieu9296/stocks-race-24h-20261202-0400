@@ -35,7 +35,12 @@ Dev window (1,440 bars, 2026-12-01 04:00 → 2026-12-02 04:00 UTC):
 
 | Net PnL | Trades | Max drawdown | Fees |
 |---------|--------|--------------|------|
-| +$15.35 | 23 | 0.74% | $5.07 |
+| +$16.72 | 23 | 0.74% | $5.07 |
+
+Verified by `grade-local` (commit 669f06c, two executions, deterministic):
+net PnL 16.720610 USDC, 23 trades, max drawdown 0.7385%, 7 rejected
+orders, status `finished`, guardrails met. Net PnL at 2x fees is still
++$11.63.
 
 The strategy was grid-searched on the dev window; the chosen parameters sit
 in the middle of a broad positive plateau (neighbouring DROP 25–35 bps,

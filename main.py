@@ -31,8 +31,13 @@ no files outside the repo). All comparisons are exact integer
 cross-multiplications; no floats anywhere in the decision path.
 
 Offline grade (simulator replicating the harness fill math exactly):
-  dev window: net PnL +$15.35, 23 trades, max drawdown 0.74%, fees $5.07
+  dev window: net PnL +$16.72, 23 trades, max drawdown 0.74%, fees $5.07
   (see NOTES.md in the parent directory for the full grid search).
+Verified by grade-local v2 (commit 669f06c): net PnL 16.720610 USDC,
+23 trades, max drawdown 0.7385%, fees 5.074571 USDC, 7 rejected orders,
+status finished, guardrails met, action_log_sha256
+a292774f0085443a99c0305b3e4f1dc5d3d4990947ecacb83d45f6af31476301,
+L1 regrade reproduced byte for byte (deterministic).
 """
 
 import os
